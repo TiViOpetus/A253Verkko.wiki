@@ -67,4 +67,23 @@ Tulo | 128 | 0 | 0| 16 | 0 | 0 | 0 | 1 |
 
 Tämän jälkee tulot lasketaan yhteen `128 + 16 + 1 = 145`
 
+Peitteessä 1-bittien ketjun pitää olla katkeamaton. Jos siinä on 0-bittejä 1-bittien välissä, peite on virheellinen. Viimeinen oktetti ei koskaa voi olla pariton eli ensimmäisen 0:n jälkee saa tulla vain 0-bittejä.
+
+| Painoarvo | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|---|---|---|---|---|---|---|---|---|
+2:n potenssi | 2<sup>7</sup> | 2<sup>6</sup> | 2<sup>5</sup> | 2<sup>4</sup> |2<sup>3</sup> |2<sup>2</sup> |2<sup>1</sup> |2<sup>0</sup>
+Peitteen arvo | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
+Bittimaski | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+
+Sallitut oktetit ovat
+* 128
+* 192
+* 224
+* 240
+* 248
+* 252
+
+Lisäksi muissa kuin viimeissä oktetissa voi käyttää 254 ja 255 arvoja.
+
+
 
