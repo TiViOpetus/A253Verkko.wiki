@@ -54,7 +54,7 @@ Alkuperäinan A-luokka `10.0.0.0/8` 16 miljoonaa konetta. Desimaalimaski on 255.
 Jaetaan verkko kahtia lisäämällä maskiin 1 bitti `10.0.0.0/9` ja uusi desimaalimaski on `255.128.0.0`
 
 `1111111 00000000 00000000 00000000` on 8 bitin maski ja desimaaliesityksenä `255.0.0.0`
-`1111111 10000000 00000000 00000000` on 9 bitin maski ja se desimaalimaskina 255.128.0.0`
+`1111111 10000000 00000000 00000000` on 9 bitin maski ja se desimaalimaskina `255.128.0.0`
 
 > :bulb: Oktetti (octet) tarkoittaa 8 bitin ryhmää. Tietoliikenteessä ei käytetä termiä tavu, koska tavu voi olla myös lyhyempi tai pidempi. Oktetti, jossa kaikki bitit ovat 1-bittejä on desimaalilukuna 255. Jos kaikki bitit ovat 0:a desimaaliarvo on 0.
 
