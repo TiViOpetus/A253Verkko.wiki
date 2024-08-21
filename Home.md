@@ -85,5 +85,9 @@ Sallitut oktetit ovat
 
 Lisäksi muissa kuin viimeissä oktetissa voi käyttää 254 ja 255 arvoja.
 
+### Laitemäärän mitoitus
 
+### Yliverkotus
+
+### Looginen ja fyysinen osoite
 
