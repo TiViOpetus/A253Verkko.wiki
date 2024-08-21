@@ -62,4 +62,9 @@ Jaetaan verkko kahtia lisäämällä maskiin 1 bitti `10.0.0.0/9` ja uusi desima
 |---|---|---|---|---|---|---|---|---|
 2:n potenssi | 2<sup>7</sup> | 2<sup>6</sup> | 2<sup>5</sup> | 2<sup>4</sup> |2<sup>3</sup> |2<sup>2</sup> |2<sup>1</sup> |2<sup>0</sup>
 Desimaaliluku | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
+Bittikuvio | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+Tulo | 128 | 0 | 0| 16 | 0 | 0 | 0 | 1 |
+
+Tämän jälkee tulot lasketaan yhteen `128 + 16 + 1 = 145`
+
 
