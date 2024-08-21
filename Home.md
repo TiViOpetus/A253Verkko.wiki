@@ -1,0 +1,30 @@
+# TCP/IP-verkot
+
+Nykyisin lähes kaikki tietoverkot toimivat **TCP/IP**-protokollan varassa. Se on lyhenne sanoista **Transmission Control Protocol / Internet Protocol**. Liikenne internetissä liikkuu IP-osoitteen perusteella. Käyttäjät eivät kuitenkaan kirjoita osoitteita suoraan, vaan käyttävät koneiden nimiä. Yleensä nimi selviää hakukonetta, kuten Googlea tai Bingiä käyttämällä. **DNS-palvelu (Domain Name Service** vaihtaa nimen sitä vastaavaksi IP-osoitteeksi.
+
+## IP-osoitteet
+Nykysin käytetään rinnan kahta erilaista IP-osoitejärjestelmää **IPv6** ja **IPv4**. IPv6 on uudempi standardi, jossa osoitteen pituus 128 bittiä, josta 48 bittiä on koneen verkkokortin osoitetta. Pääosa järjestelmistä kuitenkin käyttää edelleen vanhaa 32 bittistä IPv4 standardia. Siinä IP-osoite on ns. looginen osoite, jonka käyttäjä tai koneen asentaja määrittelee koneelle. Sen lisäksi määritellään ns. **verkkopeite** eli **maski**, joka kertoo, mitkä bitit osoitteesta kuuluvat verkon osoitteeseen ja mitkä ovat koneen osoitetta verkon sisällä. Lisäksi tarvitaan vielä erillinen fyysinen osoite, jota kutsutaan **MAC-osoitteeksi** (Media Access Control).
+
+## Luokan A253 opettajan koneen asetukset
+`ipconfig /all`-komennolla katsottuna koneen verkkoasetukset ovat seuraavat:
+
+```shell
+Connection-specific DNS Suffix  . : starasoft.intra
+   Description . . . . . . . . . . . : Hyper-V Virtual Ethernet Adapter #2
+   Physical Address. . . . . . . . . : 9C-7B-EF-43-C9-13
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::f9c7:a82c:2753:d2df%8(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.253.100(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Wednesday, 21 August 2024 9.02.51
+   Lease Expires . . . . . . . . . . : Thursday, 29 August 2024 9.03.34
+   Default Gateway . . . . . . . . . : 192.168.253.1
+   DHCP Server . . . . . . . . . . . : 10.66.0.2
+   DHCPv6 IAID . . . . . . . . . . . : 379354095
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-2D-E1-45-D5-9C-7B-EF-43-C9-13
+   DNS Servers . . . . . . . . . . . : 10.66.0.2
+                                       10.66.0.3
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+```
+
