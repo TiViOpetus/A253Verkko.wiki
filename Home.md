@@ -57,3 +57,9 @@ Jaetaan verkko kahtia lisäämällä maskiin 1 bitti `10.0.0.0/9` ja uusi desima
 `1111111 10000000 00000000 00000000` on 9 bitin maski ja se desimaalimaskina 255.128.0.0`
 
 > :bulb: Oktetti (octet) tarkoittaa 8 bitin ryhmää. Tietoliikenteessä ei käytetä termiä tavu, koska tavu voi olla myös lyhyempi tai pidempi. Oktetti, jossa kaikki bitit ovat 1-bittejä on desimaalilukuna 255. Jos kaikki bitit ovat 0:a desimaaliarvo on 0.
+
+| Painoarvo | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|---|---|---|---|---|---|---|---|---|
+2:n potenssi | 2^7^ | 2^6^ | 2^5^ | 2^4^ |2^3^ |2^2^ |2^1^ |2^0^ 
+Desimaaliluku | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
+
