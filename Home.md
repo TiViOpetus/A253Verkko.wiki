@@ -198,3 +198,7 @@ Interface: 192.168.253.100 --- 0xa
 `11111111` | 255 | FF
 
 > :bulb: Lukujärjestelmät mahdollistavat bittikuvioiden esittämisen lyhyemmässä muodossa. Binääriluvut kantaluku 2, numerot 1 ja 0. Desimaaliluvut kantaluku 10, numerot 0-9, heksadesimaaliluvut kantaluku 16, numerot 0 - F. `0101`<sub>b</sub> desimaalilukuna on 2<sup>0</sup> + 2<sup>2</sup> = 5. Kymmenjärjestelmässä lasketaan aivan samalla tavalla, esim luku `123` on 3 x 10<sup>0</sup> + 2 x 10<sup>1</sup> + 1 x 10<sup>100</sup> eli 3 + 20 + 100. `10`<sub>x</sub> on desimaalilukuna 0 x 16<sup>0</sup> + 1 x 16<sup>1</sup> = 16. `3C`<sub>x</sub> -> 12 x 16<sup>0</sup> + 3 x 16<sup>1</sup> = 12 + 48 = 60
+
+### MAC-osoite
+MAC-osoite (Media Access Control) On Ethernet- ja langattomien verkkojen 48 bitin mittainen fyysinen osoite. 24 ensimmäistä bittiä kertovat verkkokortin valmistajan ja loput ovat kortin juoksevaa sarjanumeroa. Lähiverkossa ei koskaa saa olla kahta samaa MAC-osoitetta käyttävää laitetta! 
+
