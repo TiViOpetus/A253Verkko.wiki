@@ -147,3 +147,37 @@ Kun tietokone haluaa lähettää dataa toiselle tietokoneelle, se selvittää en
 3. Katsotaan omista asetuksista, mikä on tämän reitittimen IP-osoite `192.168.253.1`
 4. Kysytään ARP-kyselyllä reitittimen fyysinen osoite
 5. Lähetetään paketti reitittimen ilmoittamaan fyysiseen osoitteeseen `c8-cb-b8-de-6b-00`.
+
+ARP-kyselyiden vastaukset tallennetaan tietokoneen ARP-välimuistiin (ARP Cache) Windows-koneissa tietoa pidetään välimuistissa 4 minuuttia. Aktiivilaitteiden ARP-välimuisteissa yleensä puoli tuntia. Arp-välimuistin sisällön saa näkyviin komennolla `arp -a`
+
+```shell
+C:\Users\MikaVainio>arp -a
+
+Interface: 192.168.253.100 --- 0xa
+  Internet Address      Physical Address      Type
+  192.168.253.1         c8-cb-b8-de-6b-00     dynamic
+  192.168.253.101       84-a9-3e-8c-21-1b     dynamic
+  192.168.253.102       84-a9-3e-8c-24-89     dynamic
+  192.168.253.103       84-a9-3e-8c-24-c1     dynamic
+  192.168.253.104       84-a9-3e-8c-24-92     dynamic
+  192.168.253.105       84-a9-3e-8c-24-9b     dynamic
+  192.168.253.106       84-a9-3e-8c-21-16     dynamic
+  192.168.253.108       84-a9-3e-8c-24-26     dynamic
+  192.168.253.109       84-a9-3e-8c-1f-61     dynamic
+  192.168.253.110       84-a9-3e-8c-24-70     dynamic
+  192.168.253.111       84-a9-3e-8c-24-95     dynamic
+  192.168.253.113       84-a9-3e-8c-1f-9e     dynamic
+  192.168.253.114       84-a9-3e-8c-24-8c     dynamic
+  192.168.253.115       84-a9-3e-8c-24-94     dynamic
+  192.168.253.117       84-a9-3e-8c-21-1a     dynamic
+  192.168.253.118       84-a9-3e-8c-24-63     dynamic
+  192.168.253.119       84-a9-3e-8c-24-42     dynamic
+  192.168.253.120       84-a9-3e-8c-1e-2a     dynamic
+  192.168.253.255       ff-ff-ff-ff-ff-ff     static
+  224.0.0.22            01-00-5e-00-00-16     static
+  224.0.0.251           01-00-5e-00-00-fb     static
+  224.0.0.252           01-00-5e-00-00-fc     static
+  239.255.255.250       01-00-5e-7f-ff-fa     static
+  255.255.255.255       ff-ff-ff-ff-ff-ff     static
+```
+
