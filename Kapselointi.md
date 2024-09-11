@@ -23,3 +23,22 @@ Kuvassa näkyy kapseloinnin periaate. Ehthernet-kehys kuljettaa sisällään IP-
 Soketti (socket) tarkoittaa sananmukaisesti pistotulppaa. Töpselissä on kaksi nastaa. Samoin tietoliiknneyhteys muodostuu kahden tiedon IP-osoitteen ja porttinumeron perusteella. Palvelinsovelluksilla on aina tietty kiinteä porttinumeo. Esim. Web-sovellusten http:n porttinumero on 80, SQL Serverin 1433. Asiakasohjelma, kuten selain käyttää dynaamisia porttinumeroita, eli jotain vapaata numeroa, joka ei ole käytössä. Kun selain muodostaa yhteyden web-palvelimeen sen IP-osoitteen ja TCP-porttinumeron `80`perusteella. Samalla se ilmoittaa oman IP-osoitteensa IP-datagrammissa ja sen portin numeron, johon haluaa ladatun sivun TCP-segmentin lähettäjän porttinumeron avulla.
 
 Porttinumeroita voi tarkastella komennolla `netstat`. Se kertoo, mitä soketteja on käytössä. Palvelimen portit eli ns. kuuntelevat portit voi selvittää komennolla `netstat -a`
+
+```shell
+  TCP    0.0.0.0:49666          a253-00:0              LISTENING
+  TCP    0.0.0.0:49669          a253-00:0              LISTENING
+  TCP    0.0.0.0:49676          a253-00:0              LISTENING
+  TCP    0.0.0.0:49677          a253-00:0              LISTENING
+  TCP    0.0.0.0:49678          a253-00:0              LISTENING
+  TCP    0.0.0.0:49702          a253-00:0              LISTENING
+  TCP    0.0.0.0:50073          a253-00:0              LISTENING
+  TCP    127.0.0.1:49706        a253-00:49707          ESTABLISHED
+  TCP    127.0.0.1:49707        a253-00:49706          ESTABLISHED
+  TCP    127.0.0.1:56974        a253-00:0              LISTENING
+  TCP    172.30.80.1:139        a253-00:0              LISTENING
+  TCP    192.168.253.100:139    a253-00:0              LISTENING
+  TCP    192.168.253.100:7680   A251-10:63735          TIME_WAIT
+  TCP    192.168.253.100:7680   A251-16:63797          TIME_WAIT
+  TCP    192.168.253.100:7680   A253-07:63272          TIME_WAIT
+```
+Jos tilana on `ESTABLISHED` koneesta on aktiivinen yhteys toiseen koneeseen. `TIME_WAIT`-tila kertoo, että yhteyttä ollaan lopettamassa, mutta odotetaan vielä mahdollisesti puuttuvia paketteja. `CLOSE_WAIT`-tilassa on yhteyden aloittaja on ilmoittanut katkaisevansa yhteyden, mutta odottaa toise pään ilmoittavan myös yhteyden katkaisemisesta. `LISTENING` kertoo, että koneessa on palvelinsovellus, joka käyttää porttia ja ottaa vastaan yhteyksiä ulkopuolelta.
