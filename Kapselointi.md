@@ -42,3 +42,5 @@ Porttinumeroita voi tarkastella komennolla `netstat`. Se kertoo, mitä soketteja
   TCP    192.168.253.100:7680   A253-07:63272          TIME_WAIT
 ```
 Jos tilana on `ESTABLISHED` koneesta on aktiivinen yhteys toiseen koneeseen. `TIME_WAIT`-tila kertoo, että yhteyttä ollaan lopettamassa, mutta odotetaan vielä mahdollisesti puuttuvia paketteja. `CLOSE_WAIT`-tilassa on yhteyden aloittaja on ilmoittanut katkaisevansa yhteyden, mutta odottaa toisen pään ilmoittavan myös yhteyden katkaisemisesta. `LISTENING` kertoo, että koneessa on palvelinsovellus, joka käyttää porttia ja ottaa vastaan yhteyksiä ulkopuolelta.
+
+![Soketit](https://github.com/user-attachments/assets/d0dc1176-b670-494e-b688-0b47535ef11d)
