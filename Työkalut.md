@@ -38,3 +38,36 @@ Options:
     -i TTL         Time To Live.
 ```
 Hakasulut `[ ]` tarkoittavat valinnaista (optional) parametria. 
+
+## NSLOOKUP
+Työkalu on tarkoitettu nimenselvitysongelmien hakemiseen. Komennolla on suora ja interaktiivinen tila.
+`nslookup www.raseko.fi` selvittää oletusnimipalvelimelta, mitä IP-osoitteita kohdejärjestelmä käyttää.
+`nslookup` käynnistää interaktiivisen tilan, jossa voi kysyä useamman koneen tietoja tai hakea muita kuin osoitetietueita DNS-palvelimelta. Interaktiivisesta tilasta poistutaan `exit`-komennolla.
+
+Komennon ohjeen saa näkyville interaktiivisessa tilassa komennolla `help`. Ohjeen alku näyttää seuraavalta:
+
+```
+C:\Users\MikaVainio>nslookup
+Default Server:  DC1.starasoft.intra
+Address:  10.66.0.2
+
+> help
+Commands:   (identifiers are shown in uppercase, [] means optional)
+NAME            - print info about the host/domain NAME using default server
+NAME1 NAME2     - as above, but use NAME2 as server
+help or ?       - print info on common commands
+set OPTION      - set an option
+    all                 - print options, current server and host
+    [no]debug           - print debugging information
+    [no]d2              - print exhaustive debugging information
+    [no]defname         - append domain name to each query
+    [no]recurse         - ask for recursive answer to query
+    [no]search          - use domain search list
+    [no]vc              - always use a virtual circuit
+    domain=NAME         - set default domain name to NAME
+    srchlist=N1[/N2/.../N6] - set domain to N1 and search list to N1,N2, etc.
+    root=NAME           - set root server to NAME
+    retry=X             - set number of retries to X
+    timeout=X           - set initial time-out interval to X seconds
+
+```
