@@ -76,3 +76,76 @@ set OPTION      - set an option
 ![DNSForward](https://github.com/user-attachments/assets/84638172-59db-44c6-bde3-c86a43c507e8)
 
 Koneen asetuksissa on määritelty käytettävissä olevat DNS-palvelimet. Yleensä ne ovat AD-integroidut oman siväverkon /  DNS-palvelimet. Niiden tehtävänä on vastata oman organisaation koneita koskeviin kyselyihin. Jos kysytään ulkopuolisten (internetissä olevien) koneiden osoitteita, kysely ohjataan oman operaattorin DNS-palvelimille. Niiden välimuistista tieto löytyy suurella todennäköisyydellä. Jos tietoa ei saada kysytään osoitetta juuritason palvelimilta. 
+
+## NETSTAT
+Komennolla selvitetään, mitä yhteyksiä (soketteja) on käytössä. `-a`-parametria käyttämällä nähdään myös palvelinsovellusten yhteyksiä vastaanottavien (kuuntelevien) porttien numerot. Komennon ohje näyttää seuraavalta
+
+```
+C:\Users\MikaVainio>netstat /?
+
+Displays protocol statistics and current TCP/IP network connections.
+
+NETSTAT [-a] [-b] [-e] [-f] [-i] [-n] [-o] [-p proto] [-r] [-s] [-t] [-x] [-y] [interval]
+
+  -a            Displays all connections and listening ports.
+  -b            Displays the executable involved in creating each connection or
+                listening port. In some cases well-known executables host
+                multiple independent components, and in these cases the
+                sequence of components involved in creating the connection
+                or listening port is displayed. In this case the executable
+                name is in [] at the bottom, on top is the component it called,
+                and so forth until TCP/IP was reached. Note that this option
+                can be time-consuming and will fail unless you have sufficient
+                permissions.
+  -e            Displays Ethernet statistics. This may be combined with the -s
+                option.
+  -f            Displays Fully Qualified Domain Names (FQDN) for foreign
+                addresses.
+  -i            Displays the time spent by a TCP connection in its current state.
+  -n            Displays addresses and port numbers in numerical form.
+  -o            Displays the owning process ID associated with each connection.
+  -p proto      Shows connections for the protocol specified by proto; proto
+                may be any of: TCP, UDP, TCPv6, or UDPv6.  If used with the -s
+                option to display per-protocol statistics, proto may be any of:
+                IP, IPv6, ICMP, ICMPv6, TCP, TCPv6, UDP, or UDPv6.
+  -q            Displays all connections, listening ports, and bound
+                nonlistening TCP ports. Bound nonlistening ports may or may not
+                be associated with an active connection.
+  -r            Displays the routing table.
+  -s            Displays per-protocol statistics.  By default, statistics are
+                shown for IP, IPv6, ICMP, ICMPv6, TCP, TCPv6, UDP, and UDPv6;
+                the -p option may be used to specify a subset of the default.
+  -t            Displays the current connection offload state.
+  -x            Displays NetworkDirect connections, listeners, and shared
+                endpoints.
+  -y            Displays the TCP connection template for all connections.
+                Cannot be combined with the other options.
+  interval      Redisplays selected statistics, pausing interval seconds
+                between each display.  Press CTRL+C to stop redisplaying
+                statistics.  If omitted, netstat will print the current
+                configuration information once.
+```
+## IPCONFIG
+Näyttää koneen käytössä olevat asetukset. Jos ne on saatu DHCP-palvelimelta, ne voidaan vaihtaa pääkäyttäjätilassa (run as administrator).
+
+`ipconfig /all` näyttää kaikkien verkkokorttien asetukset, myös virtuaakorttien. `ipconfig /release` poistaa DHCP-palvelimelta saadut asetukset käytöstä. `ipconfig /renew` pyytää palvelimelta uudet asetukset.
+
+## TRACERT
+Selvittää kahden koneen välillä olevat reitittimet:
+
+```
+C:\Windows\System32>tracert www.raseko.fi
+
+Tracing route to fi-rantala.seravo.com [135.181.132.118]
+over a maximum of 30 hops:
+
+  1    <1 ms    <1 ms    <1 ms  192.168.253.1
+  2     2 ms     7 ms    <1 ms  192.168.66.1
+  3     1 ms     2 ms     1 ms  62-183-143-129.co.dnainternet.fi [62.183.143.129]
+  4     2 ms     2 ms     2 ms  inet-sr2x.o.dnaip.fi [62.78.106.251]
+  5     4 ms     4 ms     4 ms  dna.ficix1.ficix.fi [193.110.226.20]
+  6     4 ms     4 ms     4 ms  hetzner.ficix1.ficix.fi [193.110.226.44]
+  7     5 ms     4 ms     4 ms  core31.hel1.hetzner.com [213.239.224.38]
+  8     5 ms     5 ms     4 ms  ex9k2.dc4.hel1.hetzner.com [213.239.252.210]
+``` 
+Kuvasta nähdään, että ensimmäinen reititin on koneen oletusyhdyskäytävä (default gateway) `192.168.253.1`, josta liikeen menee edelleen Rasekon sisäverkon reitittimelle `192.168.66.1`. Seuraava IP-osoite on julkinen ja laitteella on myös nimi, joka kertoo sen kuuluvan DNA:lle. **FICIX** (Finnish Comercial Internet Exchange) on suomalaisten internetoperaattoreiden omistama yritys, joka huolehtii operaattoriverkkojen välisestä reitityksestä.
