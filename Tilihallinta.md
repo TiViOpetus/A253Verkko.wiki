@@ -5,3 +5,29 @@ Suuremmissa organisaatioissa on paljon käyttäjiä, jolloin kannattaa miettiä,
 2. Liitetään käyttäjätunnus AD:n käyttäjäryhmiin. Kaikki tunnukset kuuluvat `Domain Users`-ryhmään
 3. Paikallisissa työasemiin ja palvelimiin luodaan käyttäjäryhmiä, joiden jäseniksi lisätään AD:ssa luotuja ryhmiä
 4. Käyttöoikeudet annetaan paikallisille ryhmille.
+
+## Tilien ja ryhmien hallinnan PS-skriptejä
+
+Silloin, kun joudutaan tekemään suuri määrä muutoksia, kannattaa käyttää PowerShell skriptejä massaluontiin.
+
+### Käyttäjien luonti CSV-tiedoston perusteella
+
+```powershell
+# LISÄTÄÄN UUSIA AD-KÄYTTÄJIÄ CSV-TIEDOSTOSTA
+# ===========================================
+
+# Tiedoston polku, josta käyttäjätiedot löytyvät
+$Tiedosto = "C:\Users\Administrator\Documents\NewUsers.csv"
+
+#  CSV = Comma Separated Values
+
+# Muodostetaan lista lisättävistä käyttäjistä lukemalla tiedosto
+$Käyttäjälista = Import-Csv -Delimiter ";" -Path $Tiedosto -Encoding Default
+ 
+
+# Kryptataan ensimmäinen salasana
+$Salasana = ConvertTo-SecureString -String "Q2werty7" -AsPlainText -Force
+
+# Putkitetaan lista käyttäjienluontikomennolle
+$Käyttäjälista | New-ADUser -AccountPassword $Salasana -ChangePasswordAtLogon 1 -Enabled 1
+```
