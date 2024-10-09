@@ -31,3 +31,14 @@ $Salasana = ConvertTo-SecureString -String "Q2werty7" -AsPlainText -Force
 # Putkitetaan lista käyttäjienluontikomennolle
 $Käyttäjälista | New-ADUser -AccountPassword $Salasana -ChangePasswordAtLogon 1 -Enabled 1
 ```
+### Käyttäjätilien dokumentointi CSV-tiedostoon
+```powershell
+# Luetaan AD:n käyttäjätilit ja tallennetaan CSV-tiedostoksi
+# ==========================================================
+
+# Määritellään tiedoston nimi ja polku
+$Tiedosto = "C:\Users\Administrator\Documents\KaikkiKäyttäjät2.csv"
+
+# Luetaan AD:n tiedot ja tallennetaan ne tideostoon, välimerkiksi ; ja koodaus Unicode Exceliä varten
+Get-ADUser -Filter * -Properties Description | Export-Csv -Path $Tiedosto -Delimiter ";" -Encoding Unicode
+```
