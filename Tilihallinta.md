@@ -59,7 +59,8 @@ $Lista = Import-Csv -Path $Tiedosto -Delimiter ";" -Encoding Default
 # Laskuri joka näyttää lisättyjen jäsenten määrän
 $Laskuri = 0
 
-# Putkitetaan lista ryhmän jäseneksi käyttämällä foreach-silmukkaa
+# Lisätään listasta rivi ryhmän jäseneksi käyttämällä foreach-silmukkaa,
+# koska Add-GroupMember ei tue putkitusta
 foreach($Rivi in $Lista)
 {
     Add-ADGroupMember -Identity $Ryhmä -Members $Rivi.SamAccountName
